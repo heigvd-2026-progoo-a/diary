@@ -13,29 +13,30 @@
   - [ ] Encapsulation
 - [ ] Du C au C++
   - [ ] Apports du C++ par rapport au C
-    - [ ] Références, `const`, surcharge de fonctions, valeurs par défaut
+    - [x] Références, `const`, surcharge de fonctions, valeurs par défaut
     - [x] `new` et `delete` face à `malloc` et `free`
     - [x] Espaces de noms (`namespace`)
-    - [ ] Déduction de type (`auto`, `decltype`)
+    - [x] Déduction de type (`auto`)
+    - [ ] Déduction de type (`decltype`)
   - [ ] Flux de données
     - [x] `std::cin`, `std::cout`, `std::cerr`
-    - [ ] Flux fichiers (`fstream`) et flux de chaînes (`stringstream`)
+    - [x] Flux fichiers (`fstream`) et flux de chaînes (`stringstream`)
   - [ ] Interopérabilité C et C++
     - [ ] `extern "C"` et décoration des noms
     - [ ] Intégration de bibliothèques C dans un projet C++
 - [ ] Classes et objets
   - [ ] Rappel sur les types abstraits de données (ADT)
-  - [ ] Définition d'une classe
+  - [x] Définition d'une classe
     - [x] Attributs et méthodes
     - [x] Visibilité : `public`, `protected`, `private`
     - [x] Méthodes `const`
-    - [ ] Membres statiques
-  - [ ] Cycle de vie d'un objet
+    - [x] Membres statiques
+  - [x] Cycle de vie d'un objet
     - [x] Constructeurs et listes d'initialisation
     - [x] Destructeur
     - [x] Constructeur de copie et opérateur d'affectation
-    - [ ] Copie superficielle et copie profonde
-    - [ ] Sémantique de déplacement (`std::move`)
+    - [x] Copie superficielle et copie profonde
+    - [x] Sémantique de déplacement (`std::move`)
     - [x] Règle des trois, des cinq et du zéro
   - [ ] Fonctions et classes amies (`friend`)
   - [x] Surcharge d'opérateurs
@@ -43,30 +44,31 @@
     - [x] Surcharge de `operator<<` et `operator>>`
 - [ ] Robustesse et gestion des ressources
   - [ ] Gestion des exceptions
-    - [ ] `try`, `catch`, `throw`
-    - [ ] Hiérarchie `std::exception`
+    - [x] `try`, `catch`, `throw`
+    - [x] Hiérarchie `std::exception`
     - [ ] Garanties d'exception et `noexcept`
-  - [ ] Idiome RAII
-  - [ ] Pointeurs intelligents
-    - [ ] `std::unique_ptr` et transfert de propriété
-    - [ ] `std::shared_ptr` et comptage de références
-    - [ ] `std::weak_ptr` et cycles de références
-    - [ ] `std::make_unique` et `std::make_shared`
+  - [x] Idiome RAII
+  - [x] Pointeurs intelligents
+    - [x] `std::unique_ptr` et transfert de propriété
+    - [x] `std::shared_ptr` et comptage de références
+    - [x] `std::weak_ptr` et cycles de références
+    - [x] `std::make_unique` et `std::make_shared`
 - [ ] Héritage et polymorphisme
-  - [ ] Héritage
+  - [x] Héritage
     - [x] Héritage simple
     - [x] Ordre de construction et de destruction
     - [x] Héritage multiple et problème du losange
     - [x] Héritage virtuel
   - [ ] Polymorphisme
-    - [ ] Méthodes virtuelles et redéfinition (`override`, `final`)
-    - [ ] Destructeur virtuel
+    - [x] Méthodes virtuelles et redéfinition (`override`)
+    - [ ] Modificateurs de liaison (`final`)
+    - [x] Destructeur virtuel
     - [x] Méthodes virtuelles pures et classes abstraites
     - [x] Interfaces
-  - [ ] Liaison dynamique
+  - [x] Liaison dynamique
     - [x] Fonctionnement interne : vtable et vptr
-    - [ ] Coût en mémoire et en temps d'exécution
-    - [ ] Impact dans un contexte temps réel
+    - [x] Coût en mémoire et en temps d'exécution
+    - [x] Impact dans un contexte temps réel
 - [ ] Programmation générique et bibliothèque standard
   - [ ] Templates
     - [x] Templates de fonctions
@@ -76,11 +78,11 @@
     - [ ] Notions de concepts (C++20)
   - [ ] Bibliothèque standard (STL)
     - [x] Conteneurs séquentiels : `vector`, `array`, `deque`, `list`
-    - [ ] Conteneurs associatifs : `map`, `set`, `unordered_map`, `unordered_set`
-    - [ ] Adaptateurs : `stack`, `queue`, `priority_queue`
+    - [x] Conteneurs associatifs : `map`, `set`, `unordered_map`, `unordered_set`
+    - [x] Adaptateurs : `stack`, `queue`, `priority_queue`
     - [ ] Itérateurs et leurs catégories
     - [ ] Algorithmes standards : `sort`, `find`, `transform`, `accumulate`, etc.
-    - [ ] Complexité algorithmique des conteneurs et algorithmes
+    - [x] Complexité algorithmique des conteneurs et algorithmes
   - [x] Fonctions anonymes
     - [x] Syntaxe des lambdas
     - [x] Captures par valeur et par référence
@@ -89,17 +91,17 @@
   - [ ] Modélisation UML
     - [ ] Diagrammes de classes
       - [x] Classes, attributs, méthodes, visibilités
-      - [ ] Associations, multiplicités
+      - [x] Associations, multiplicités
       - [ ] Agrégation et composition
       - [ ] Généralisation et réalisation d'interface
     - [ ] Usage en phase de conception
     - [ ] Usage en phase de documentation
   - [ ] Patrons de conception
     - [ ] Patrons de création
-      - [ ] Singleton
+      - [x] Singleton
       - [ ] Fabrique (Factory)
     - [ ] Patrons comportementaux
-      - [ ] Observateur (Observer)
+      - [x] Observateur (Observer)
       - [ ] Visiteur (Visitor)
     - [ ] Autres patrons abordés en cours
 - [ ] Qualité logicielle et outillage
@@ -108,7 +110,7 @@
     - [ ] Rédaction de cas de test et d'assertions
     - [ ] Organisation des tests dans le projet
   - [ ] Gestion de version avec Git
-    - [ ] Commits, branches, fusions
+    - [x] Commits, branches, fusions
     - [ ] Travail collaboratif sur dépôt distant
 
 ## Références
