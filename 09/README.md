@@ -1,297 +1,389 @@
 # Semaine 09/16
 
-- [x] Patrons de conception
-  - [x] Gang of Four
-  - [x] Observateur
-  - [x] Singleton
-- [x] Pointeurs intelligents : `std::shared_ptr` et `std::weak_ptr`
-- [x] Opérateur de déplacement
-- [ ] Parseur (culture générale)
+- [ ] UML
+- [ ] Diagrammes de classes
+  - [ ] Classe, visibilité, membres statiques et abstraits
+  - [ ] Stéréotypes
+  - [ ] Relations : association, héritage, réalisation, agrégation, composition, dépendance
+  - [ ] Multiplicité
+  - [ ] Règles de bonne pratique
+  - [ ] Du diagramme au code C++
 
-## Patrons de conception
+## UML
 
-Les patrons de conception (*design patterns*) sont apparus dans le monde du logiciel au début des années 1990. L'idée vient à l'origine de l'architecte Christopher Alexander qui, dans les années 1970, avait catalogué des solutions récurrentes pour la construction de bâtiments et de villes. Des développeurs ont remarqué qu'en programmation orientée objet aussi, on retombe sans cesse sur les mêmes problèmes et qu'on finit par les résoudre de la même manière.
+UML, pour *Unified Modeling Language*, est un langage de modélisation graphique utilisé pour spécifier, visualiser, construire et documenter les artefacts d'un système logiciel. Il est largement utilisé dans le développement de logiciels orientés objet.
 
-Un patron de conception est donc une solution réutilisable à un problème courant. Ce n'est pas un bout de code que l'on copie-colle, ni une bibliothèque : c'est une **façon d'organiser des classes** et leurs relations, qu'on adapte ensuite à son propre programme. Ils permettent de structurer le code de manière efficace et maintenable.
+Sa dernière version est UML 2.5.1, publiée en 2017 (la version 2.5 date de 2015). UML est un langage standardisé par l'*Object Management Group* (OMG) dont la spécification est un document PDF de près de 800 pages.
 
-Leur intérêt principal est double :
+UML définit 14 types de diagrammes, répartis en deux catégories principales :
 
-- On ne réinvente pas la roue : la solution a déjà été éprouvée par d'autres, avec ses avantages et ses inconvénients connus.
-- On partage un vocabulaire. Dire à un collègue « ici j'utilise un observateur » suffit à lui faire comprendre toute l'architecture, sans avoir à la dessiner.
+Les diagrammes structurels
+: Ils décrivent la structure statique du système : classes, objets, composants, paquetages, déploiement et relations entre eux.
 
-## Gang of Four
+Les diagrammes comportementaux
+: Ils décrivent le comportement dynamique du système : interactions entre les objets et déroulement des processus (diagramme de cas d'utilisation, diagramme d'activité, diagramme de séquence, diagramme d'états-transitions, etc.).
 
-Le livre *Design Patterns: Elements of Reusable Object-Oriented Software*, publié en 1994 par quatre auteurs (Erich Gamma, Richard Helm, Ralph Johnson et John Vlissides, surnommés le *Gang of Four* ou GoF), est un grand classique du développement logiciel. C'est la référence incontournable sur les 23 patrons de conception qu'il décrit.
+Dans ce cours, seuls les diagrammes de classes et les diagrammes de cas d'utilisation (vus en semaine 7) sont abordés.
 
-Mais il faut distinguer la qualité du contenu du plaisir de lecture : le livre est dense, abstrait et ses exemples (en C++ et Smalltalk) ont vieilli. Il reste intéressant parce que :
+## Diagrammes de classes
 
-- Il apprend à résoudre des problèmes récurrents d'architecture logicielle.
-- Il permet de mieux comprendre la programmation orientée objet.
-- Il donne un vocabulaire commun aux développeurs.
-- Ses concepts restent pertinents aujourd'hui.
+Un diagramme de classes sert essentiellement à présenter l'architecture d'un système logiciel en programmation orientée objet. Il représente les classes, leurs attributs, leurs méthodes et les relations entre elles. Il ne décrit pas *comment* le programme s'exécute, mais *de quoi* il est fait.
 
-En 2026, on préférera s'informer sur les patrons de conception via un LLM ou depuis l'excellent site <https://refactoring.guru/fr/design-patterns>, qui présente chaque patron avec des illustrations, un diagramme de classes et des exemples de code dans plusieurs langages, dont le C++.
+De nombreux éditeurs de diagrammes existent :
 
-## Observateur
+- [StarUML](https://staruml.io/)
+- [Visual Paradigm](https://www.visual-paradigm.com/)
+- [Lucidchart](https://www.lucidchart.com/)
+- [Draw.io](https://app.diagrams.net/)
 
-L'observateur (*observer*) répond à la question suivante : comment un objet peut-il **prévenir d'autres objets** qu'il s'est passé quelque chose, sans les connaître précisément ?
+Les trois premiers sont des logiciels commerciaux, mais ils offrent une version d'essai ou une édition gratuite limitée. Draw.io est un logiciel gratuit et open source qui convient très bien aux diagrammes simples.
 
-L'exemple vu en classe est un salon de discussion (`ChatRoom`). Lorsqu'un message est posté, tous les utilisateurs présents doivent le recevoir. On a donc deux rôles :
+Il existe aussi des outils *textuels*, où le diagramme est décrit dans un langage puis rendu automatiquement. Ils ont l'avantage de pouvoir être versionnés avec le code (Git) :
 
-Le sujet (ou observable)
-: L'objet qui change d'état ou produit des événements. Ici, le `ChatRoom`. Il tient une liste de ses observateurs, permet de s'y abonner (`subscribe`) et les notifie (`post`).
+- [PlantUML](https://plantuml.com/fr/class-diagram)
+- [Mermaid](https://mermaid.js.org/syntax/classDiagram.html), directement interprété par GitHub, GitLab et VS Code dans les fichiers Markdown. C'est l'outil utilisé dans ces notes.
 
-L'observateur
-: L'objet qui veut être prévenu. Ici, un `User`. Il implémente une interface commune (`IObserver`) dont la méthode `onMessage` est appelée par le sujet.
+### Classe
+
+Une classe se dessine comme un rectangle divisé en trois compartiments : le nom de la classe, les attributs et les méthodes.
+
+Un préfixe indique la visibilité de l'attribut ou de la méthode :
+
+| Symbole | Visibilité | C++          |
+| ------- | ---------- | ------------ |
+| `+`     | publique   | `public`     |
+| `-`     | privée     | `private`    |
+| `#`     | protégée   | `protected`  |
+| `~`     | paquetage  | (pas d'équivalent direct) |
+
+Le type d'un attribut, d'un paramètre ou la valeur de retour d'une méthode est indiqué après le nom, séparé par un `:`. On privilégie les noms de types génériques (`int`, `bool`, `string`, `float`) plutôt que des types spécifiques à un langage de programmation (`std::vector<std::shared_ptr<T>>`).
+
+```text
++------------------------------+
+|           Classe             |
++------------------------------+
+| - attribut1: bool            |
+| # attribut2: int             |
+| - compteur: int = 0          |  <- valeur par défaut
++------------------------------+
+| + methode1(): void           |
+| + methode2(x: int): bool     |
++------------------------------+
+```
+
+Quelques conventions supplémentaires :
+
+- Un membre **statique** (`static` en C++) est **souligné**.
+- Une classe ou une méthode **abstraite** (virtuelle pure en C++) s'écrit en *italique*. Comme l'italique est difficile à lire (et impossible à dessiner à la main), on peut aussi utiliser la mention `{abstract}`.
+- Les compartiments des attributs et des méthodes peuvent être omis lorsqu'ils ne sont pas pertinents pour le propos du diagramme.
+
+Avec Mermaid, le même exemple s'écrit (`$` pour statique, `*` pour abstrait) :
+
+```mermaid
+classDiagram
+    class Classe {
+        -attribut1: bool
+        #attribut2: int
+        -compteur: int$
+        +methode1() void
+        +methode2(x: int) bool
+        +methode3() void*
+    }
+```
+
+### Stéréotypes
+
+Le stéréotype, du grec *stereos* (« solide ») et *typos* (« empreinte »), est un mécanisme d'extension de la sémantique d'un élément UML. Il permet de créer de nouvelles catégories d'éléments en les spécialisant. Les stéréotypes sont représentés par des mots-clés placés entre guillemets français `« »` (souvent écrits `<< >>` faute de mieux) au-dessus du nom de l'élément.
+
+Les stéréotypes les plus courants sont :
+
+- `<<interface>>` : la classe est une interface (en C++, une classe ne contenant que des méthodes virtuelles pures).
+- `<<abstract>>` : la classe est abstraite. Ce n'est pas un stéréotype officiel d'UML (qui utilise l'italique ou `{abstract}`), mais il est très répandu, notamment dans Mermaid.
+- `<<enumeration>>` : la classe est une énumération (`enum class` en C++), ses valeurs sont listées dans le compartiment des attributs.
+
+```text
++-------------------+
+|  <<stereotype>>   |
+|      Classe       |
++-------------------+
+|                   |
+```
+
+```mermaid
+classDiagram
+    class Forme {
+        <<interface>>
+        +aire() float
+    }
+    class Couleur {
+        <<enumeration>>
+        ROUGE
+        VERT
+        BLEU
+    }
+```
+
+### Relations
+
+Les relations sont représentées par des lignes reliant les classes entre elles. Selon le type de relation, la ligne est pleine ou pointillée, et son extrémité porte une flèche, un triangle ou un losange :
+
+| Relation    | Notation                                  | Mermaid  | Se lit             |
+| ----------- | ----------------------------------------- | -------- | ------------------ |
+| Association | ligne pleine (flèche optionnelle)         | `-->`    | « connaît un »     |
+| Héritage    | ligne pleine, triangle vide               | `<\|--`  | « est un »         |
+| Réalisation | ligne pointillée, triangle vide           | `..\|>`  | « implémente »     |
+| Agrégation  | ligne pleine, losange vide côté tout      | `o--`    | « a des »          |
+| Composition | ligne pleine, losange plein côté tout     | `*--`    | « est composé de » |
+| Dépendance  | ligne pointillée, flèche ouverte          | `..>`    | « utilise »        |
+
+#### Association
+
+Une association est une relation structurelle entre deux classes qui indique que les objets de l'une sont connectés aux objets de l'autre de manière durable (typiquement, l'un détient un pointeur ou une référence vers l'autre). Elle est représentée par une ligne simple entre les classes. Une flèche peut indiquer le sens de navigation : qui connaît qui. Les associations peuvent porter un nom, des rôles et des multiplicités.
+
+Exemple : un étudiant suit des cours, et un cours est suivi par des étudiants. Un conducteur conduit une voiture (la voiture ne connaît pas son conducteur, d'où la flèche).
 
 ```mermaid
 classDiagram
     direction LR
-    class IObserver {
+    Etudiant "*" -- "*" Cours : suit
+    Conducteur "0..1" --> "0..1" Voiture : conduit
+```
+
+```cpp
+class Voiture { /* ... */ };
+
+class Conducteur {
+    Voiture* voiture = nullptr; // association navigable de Conducteur vers Voiture
+public:
+    void monter(Voiture& v) { voiture = &v; }
+    void descendre() { voiture = nullptr; }
+};
+```
+
+#### Héritage (ou généralisation)
+
+L'héritage est une relation entre une classe parente (superclasse) et une classe enfant (sous-classe). La sous-classe hérite des attributs et des méthodes de la superclasse. Il est représenté par une ligne pleine terminée par un triangle vide pointant vers la superclasse.
+
+On la prononce « est un » ou « est une » pour indiquer que la sous-classe est un type spécifique de la superclasse : un chien **est un** animal, une voiture **est un** véhicule.
+
+```mermaid
+classDiagram
+    Animal <|-- Chien
+    Animal <|-- Chat
+    class Animal {
+        <<abstract>>
+        #nom: string
+        +crier() void*
+    }
+    class Chien {
+        +crier() void
+    }
+    class Chat {
+        +crier() void
+    }
+```
+
+```cpp
+class Animal {
+protected:
+    std::string nom;
+public:
+    virtual ~Animal() = default;
+    virtual void crier() const = 0;
+};
+
+class Chien : public Animal {
+public:
+    void crier() const override { std::cout << "Wouf\n"; }
+};
+```
+
+#### Réalisation (ou implémentation)
+
+La réalisation est une relation entre une interface et une classe qui l'implémente. Elle est représentée par une ligne pointillée terminée par un triangle vide pointant vers l'interface.
+
+On la prononce « implémente » pour indiquer que la classe fournit une implémentation concrète du contrat défini par l'interface : un `Cercle` **implémente** l'interface `Forme`, une `Voiture` **implémente** l'interface `Conduisible`.
+
+```mermaid
+classDiagram
+    Forme <|.. Cercle
+    Forme <|.. Rectangle
+    class Forme {
         <<interface>>
-        +onMessage(text: string) void*
+        +aire() float
     }
-    class ChatRoom {
-        -observers_: IObserver[*]
-        +subscribe(observer: IObserver) void
-        +post(text: string) void
+    class Cercle {
+        -rayon: float
+        +aire() float
     }
-    class User {
-        -name_: string
-        +onMessage(text: string) void
+    class Rectangle {
+        -largeur: float
+        -hauteur: float
+        +aire() float
     }
-    ChatRoom o-- "*" IObserver : notifie
-    IObserver <|.. User
 ```
 
-Le point clé est que le `ChatRoom` ne connaît **que l'interface** `IObserver`. Il ne sait pas qu'il parle à des `User`. Demain, on pourrait ajouter un `Logger` qui archive les messages ou un `Bot` qui y répond : il suffirait qu'ils héritent de `IObserver`, sans modifier une seule ligne du `ChatRoom`. On retrouve ici le polymorphisme dynamique vu en semaine 6 : `onMessage` est virtuelle pure, et c'est la version de la classe concrète qui est appelée.
+En C++, il n'y a pas de mot-clé `interface` : on utilise une classe abstraite ne contenant que des méthodes virtuelles pures, et on en hérite publiquement.
 
-On retrouve ce patron partout : les interfaces graphiques (un bouton notifie ceux qui écoutent son clic), les tableurs (une cellule notifie les cellules qui dépendent d'elle), les systèmes d'abonnement, les notifications d'un téléphone…
+#### Agrégation
 
-### Qui possède les observateurs ?
+L'agrégation est une relation « partie-tout » entre deux classes, où une classe représente un tout et l'autre une partie. Elle est représentée par une ligne avec un losange vide du côté de la classe qui représente le tout. Il s'agit le plus souvent d'une collection d'objets détenus **par référence** (pointeur) par le tout.
 
-La vraie difficulté de l'observateur en C++ n'est pas le patron lui-même, mais la **durée de vie des objets**. Le salon garde une liste d'utilisateurs, mais il n'en est pas propriétaire : un utilisateur peut quitter le programme (être détruit) sans penser à se désabonner.
+L'agrégation est une relation faible : la partie peut exister indépendamment du tout, et peut même être partagée entre plusieurs touts. Par exemple, une classe `Equipe` peut avoir une agrégation avec la classe `Joueur`, car un joueur existe indépendamment d'une équipe : si l'équipe est dissoute, les joueurs continuent d'exister.
 
-Si le `ChatRoom` stockait de simples pointeurs `IObserver*`, il garderait l'adresse d'un objet détruit et, au prochain message, appellerait `onMessage` sur une zone mémoire libérée. C'est un *use-after-free* : un comportement indéfini, qui peut planter, afficher n'importe quoi, ou pire, sembler fonctionner.
+Les éléments sont généralement passés au constructeur, ou ajoutés à la collection par des méthodes du tout. Pour la classe `Equipe`, on pourrait avoir `ajouterJoueur(joueur: Joueur)` et `retirerJoueur(joueur: Joueur)`.
 
-La solution retenue dans [observer.cpp](observer.cpp) est de stocker des `std::weak_ptr` (voir plus bas). Dans `main`, Bob est créé dans un bloc `{ }` et détruit à la fin de ce bloc, sans jamais se désabonner :
+```mermaid
+classDiagram
+    direction LR
+    Equipe "0..1" o-- "*" Joueur : -joueurs
+    class Equipe {
+        +ajouterJoueur(joueur: Joueur) void
+        +retirerJoueur(joueur: Joueur) void
+    }
+```
+
+```cpp
+class Equipe {
+    std::vector<Joueur*> joueurs; // l'équipe ne possède pas les joueurs
+public:
+    void ajouterJoueur(Joueur& j) { joueurs.push_back(&j); }
+    void retirerJoueur(Joueur& j) { std::erase(joueurs, &j); }
+};
+```
+
+#### Composition
+
+La composition est une relation « partie-tout » plus forte que l'agrégation. Elle est représentée par une ligne avec un losange plein du côté de la classe qui représente le tout. Il s'agit le plus souvent d'objets détenus **par valeur** (ou par `std::unique_ptr`) par le tout.
+
+Les parties sont créées et détruites avec le tout, et une partie n'appartient qu'à un seul tout à la fois. Par exemple, une classe `Maison` peut avoir une composition avec la classe `Piece`, car une pièce n'existe pas indépendamment d'une maison. Le constructeur de `Maison` crée les pièces et son destructeur les détruit (en C++, c'est automatique si les pièces sont des membres par valeur).
+
+```mermaid
+classDiagram
+    direction LR
+    Maison "1" *-- "1..*" Piece : -pieces
+```
+
+```cpp
+class Maison {
+    std::vector<Piece> pieces; // les pièces vivent et meurent avec la maison
+public:
+    Maison(int n) : pieces(n) {}
+};
+```
+
+#### Dépendance
+
+La dépendance est la relation la plus faible : une classe en *utilise* une autre de manière ponctuelle, sans la conserver comme attribut. Typiquement, l'autre classe apparaît comme paramètre, variable locale ou type de retour d'une méthode. Une modification de la classe utilisée peut nécessiter une modification de la classe dépendante. Elle est représentée par une flèche pointillée allant de la classe dépendante vers la classe dont elle dépend.
+
+Exemple : une `Facture` peut s'imprimer sur une `Imprimante` passée en paramètre, mais elle ne la garde pas.
+
+```mermaid
+classDiagram
+    direction LR
+    Facture ..> Imprimante : utilise
+    class Facture {
+        +imprimer(imprimante: Imprimante) void
+    }
+    class Imprimante {
+        +imprimer(texte: string) void
+    }
+```
+
+```cpp
+class Facture {
+public:
+    void imprimer(Imprimante& imprimante) const {
+        imprimante.imprimer("Facture n° 42"); // utilisée, mais pas mémorisée
+    }
+};
+```
+
+### Multiplicité
+
+La multiplicité indique combien d'instances d'une classe peuvent être associées à une instance d'une autre classe. Elle est indiquée par des nombres ou des intervalles placés près de l'extrémité de la ligne, **du côté de la classe dont on compte les instances**.
+
+| Multiplicité | Signification          |
+| ------------ | ---------------------- |
+| `1`          | exactement un          |
+| `0..1`       | zéro ou un (optionnel) |
+| `*` ou `0..*`| zéro ou plusieurs      |
+| `1..*`       | au moins un            |
+| `2..4`       | entre deux et quatre   |
+
+Par exemple, entre une classe `Equipe` et une classe `Joueur`, une multiplicité `1..*` du côté de `Joueur` indique qu'une équipe a au moins un joueur, mais peut en avoir plusieurs. Une multiplicité `0..1` du côté d'`Equipe` indique qu'un joueur appartient à au plus une équipe.
+
+```mermaid
+classDiagram
+    direction LR
+    Equipe "0..1" o-- "1..*" Joueur
+    Voiture "1" *-- "4" Roue
+    Personne "1" -- "0..1" Passeport
+```
+
+On lit chaque extrémité depuis l'autre classe : « une voiture a **4** roues », « une roue appartient à **1** voiture ».
+
+### Règles
+
+**On ne duplique pas l'information.** Une relation vers une autre classe n'apparaît pas comme attribut, mais uniquement comme une relation. Par exemple, la `Equipe` ci-dessus ne liste pas `-joueurs: Joueur[*]` dans ses attributs : c'est la ligne d'agrégation qui porte cette information. Le nom du rôle (le nom de l'attribut en C++) et sa visibilité sont placés à l'extrémité de la ligne, **du côté de la classe référencée**, à côté de la multiplicité.
 
 ```text
-Alice received: hello
-Bob received: hello
-Bob left
-Alice received: anyone here?
-Alice left
++--------+ 0..1             -joueurs  +--------+
+| Equipe |<>-------------------------| Joueur |
++--------+                      1..*  +--------+
 ```
 
-Le second message n'est reçu que par Alice : le salon a détecté que Bob n'existait plus et l'a simplement oublié.
+**On organise le diagramme pour qu'il se lise naturellement.** On privilégie les généralisations et les réalisations de haut en bas, avec les classes les plus générales en haut et les plus spécifiques en bas. De la même manière, on privilégie les agrégations et les compositions de gauche à droite, le tout à gauche et les parties à droite. Ces règles ne sont pas absolues, mais elles rendent les diagrammes plus lisibles.
 
-## Singleton
+**On évite les croisements de lignes** autant que possible, quitte à réorganiser les classes.
 
-Le singleton est un patron de conception qui garantit qu'une classe n'a **qu'une seule instance** et fournit un point d'accès global à cette instance. Il est souvent utilisé pour gérer des ressources partagées, comme une connexion à une base de données ou un gestionnaire de configuration.
+**On adapte le niveau de détail au public.** Un diagramme d'architecture n'a pas besoin de lister les accesseurs (`getX`, `setX`) ni les constructeurs. Un diagramme qui ne tient pas sur une page est le signe qu'il faut le découper.
 
-En C++, on l'obtient en combinant plusieurs mécanismes déjà vus en cours :
+### Exemple complet
 
-```cpp
-struct Singleton {
-    Singleton(const Singleton&) = delete;            // pas de copie
-    Singleton& operator=(const Singleton&) = delete; // pas d'affectation
+Une bibliothèque gère des documents (livres et DVD) et des membres. Chaque membre peut emprunter jusqu'à cinq documents. Les documents sont exportables en JSON.
 
-    static Singleton& get_instance() {
-        static Singleton instance; // créée au premier appel, une seule fois
-        return instance;
+```mermaid
+classDiagram
+    direction TB
+    class Exportable {
+        <<interface>>
+        +versJson() string
+    }
+    class Document {
+        <<abstract>>
+        #titre: string
+        #annee: int
+        +dureePret() int*
+    }
+    class Livre {
+        -isbn: string
+        +dureePret() int
+    }
+    class Dvd {
+        -duree: int
+        +dureePret() int
+    }
+    class Bibliotheque {
+        +ajouter(doc: Document) void
+        +inscrire(nom: string) Membre
+    }
+    class Membre {
+        -nom: string
+        +emprunter(doc: Document) bool
     }
 
-private:
-    Singleton() = default; // personne d'autre ne peut construire
-};
+    Exportable <|.. Document
+    Document <|-- Livre
+    Document <|-- Dvd
+    Bibliotheque "1" *-- "*" Document : -documents
+    Bibliotheque "1" *-- "*" Membre : -membres
+    Membre "0..1" --> "0..5" Document : -emprunts
 ```
 
-1. Le constructeur est **privé** : on ne peut pas écrire `Singleton s;` en dehors de la classe.
-2. Le constructeur de copie et l'opérateur d'affectation sont **supprimés** (`= delete`) : on ne peut pas dupliquer l'instance existante.
-3. La méthode **statique** `get_instance` est le seul point d'accès. Elle contient une variable locale `static` : elle est construite la première fois que la fonction est appelée, puis conservée jusqu'à la fin du programme. Tous les appels suivants renvoient une référence vers ce même objet.
+On y retrouve :
 
-Le `main` de [singleton.cpp](singleton.cpp) ne compile volontairement pas, et chaque erreur illustre une protection :
-
-```cpp
-auto u = Singleton::get_instance(); // erreur : `auto` déduit `Singleton`, donc une copie
-                                    // or le constructeur de copie est supprimé
-Singleton v;                        // erreur : le constructeur est privé
-auto& w = Singleton::get_instance(); // OK : on obtient une référence vers l'unique instance
-```
-
-Le premier cas est un piège classique : `auto` ne déduit jamais une référence, il faut écrire `auto&` explicitement.
-
-On voit souvent le singleton comme un « anti-pattern », car c'est au fond une variable globale déguisée. Il introduit des dépendances cachées (n'importe quelle fonction peut y accéder sans que cela apparaisse dans ses paramètres) et rend le code difficile à tester (impossible de remplacer l'instance par une fausse pour un test). Il est donc recommandé de l'utiliser avec parcimonie et de préférer d'autres solutions comme l'injection de dépendances, c'est-à-dire passer explicitement l'objet partagé à ceux qui en ont besoin. On le trouve néanmoins très fréquemment dans les cas suivants :
-
-- Gestion de ressources partagées (ex. : connexion à une base de données)
-- Gestion de configuration (ex. : paramètres de l'application)
-- Journalisation (ex. : gestionnaire de *logs*)
-
-## Pointeurs intelligents
-
-En semaine 6, nous avons vu `std::unique_ptr` : un pointeur qui est l'**unique** propriétaire de l'objet pointé et qui le libère automatiquement lorsqu'il est détruit (c'est le RAII appliqué à la mémoire). Il ne peut pas être copié, puisqu'il n'y aurait alors plus un seul propriétaire.
-
-Mais parfois, un objet doit être partagé entre plusieurs propriétaires, et on ne sait pas à l'avance lequel disparaîtra en dernier. C'est le rôle de `std::shared_ptr`.
-
-### `std::shared_ptr`
-
-Un *shared pointer* est un pointeur intelligent qui gère la durée de vie d'un objet partagé. Il utilise un **compteur de références** pour suivre combien de `shared_ptr` pointent vers le même objet. Chaque copie incrémente le compteur, chaque destruction le décrémente. Lorsque le dernier `shared_ptr` est détruit, le compteur tombe à zéro et l'objet est automatiquement libéré.
-
-On le crée avec `std::make_shared`, qui alloue l'objet et transmet ses arguments au constructeur :
-
-```cpp
-#include <iostream>
-#include <memory>
-
-struct Foo {
-    ~Foo() { std::cout << "Foo détruit\n"; }
-};
-
-int main() {
-    auto a = std::make_shared<Foo>();
-    std::cout << a.use_count() << '\n';     // 1
-    {
-        auto b = a;                         // copie : a et b partagent le même Foo
-        std::cout << a.use_count() << '\n'; // 2
-    }                                       // b est détruit, le compteur repasse à 1
-    std::cout << a.use_count() << '\n';     // 1
-}                                           // a est détruit, compteur à 0 : "Foo détruit"
-```
-
-Dans [observer.cpp](observer.cpp), Alice et Bob sont créés avec `std::make_shared<User>(...)`. C'est la variable `alice` (ou `bob`) dans `main` qui est propriétaire de l'utilisateur.
-
-### `std::weak_ptr`
-
-Le *weak pointer* est un pointeur intelligent qui **ne participe pas** au comptage de références. Il observe un objet géré par des `shared_ptr` sans le maintenir en vie. Il est utilisé pour éviter les cycles de références (deux objets qui se possèdent mutuellement par `shared_ptr` ne seraient jamais libérés) et, plus généralement, pour référencer un objet dont on n'est pas propriétaire.
-
-C'est exactement la situation de l'observateur : le `ChatRoom` ne détient pas la propriété des utilisateurs, il les observe. Ainsi, si un utilisateur est détruit, le `weak_ptr` ne bloque pas sa destruction. Et contrairement à un pointeur nu, le `weak_ptr` **sait** si l'objet existe encore :
-
-- `expired()` renvoie `true` si l'objet a été détruit.
-- `lock()` tente de convertir le `weak_ptr` en `shared_ptr`. Si l'objet existe encore, on obtient un `shared_ptr` valide qui le garde en vie le temps de l'utiliser. Sinon, on obtient un `shared_ptr` vide (équivalent à `nullptr`).
-
-On ne peut pas accéder directement à l'objet via un `weak_ptr` : il est nécessaire, au moment de contacter l'utilisateur, de le convertir en `shared_ptr` avec `lock()`. C'est ce que fait la méthode `post` du salon :
-
-```cpp
-void post(const std::string& text) {
-    // Retire de la liste les observateurs qui n'existent plus.
-    std::erase_if(observers_, [](const auto& weak) { return weak.expired(); });
-
-    for (const auto& weak : observers_)
-        if (auto observer = weak.lock())  // shared_ptr valide ?
-            observer->onMessage(text);    // oui : on peut l'utiliser sans risque
-}
-```
-
-La condition `if (auto observer = weak.lock())` déclare une variable et la teste en même temps : un `shared_ptr` vide est évalué à `false`. On retrouve aussi une lambda (semaine 7) passée à `std::erase_if` pour décider quels éléments supprimer.
-
-## Opérateur de déplacement
-
-Le déplacement est apparu avec C++11. Il complète la liste des fonctions membres spéciales vue en semaine 5 avec un **constructeur de déplacement** et un **opérateur d'affectation par déplacement**. On le reconnaît à la double esperluette `&&` dans la signature, et on le déclenche avec `std::move`.
-
-Copier et déplacer sont deux opérations différentes :
-
-La copie
-: Crée un nouvel objet identique à l'original. L'original est intact. Si l'objet possède des ressources (un grand tableau, une chaîne, un fichier), il faut les dupliquer, ce qui peut être coûteux.
-
-Le déplacement
-: **Transfère** les ressources de l'original vers le nouvel objet, sans les dupliquer. L'original est « vidé » : il reste dans un état valide (on peut le détruire ou lui affecter une nouvelle valeur), mais on ne doit plus compter sur son contenu.
-
-C'est comme un déménagement : on peut acheter des meubles identiques pour le nouvel appartement (copie), ou simplement transporter les siens (déplacement). Le second est bien plus rapide, mais l'ancien appartement se retrouve vide.
-
-L'exemple vu en classe ([move.cpp](move.cpp)) montre comment le compilateur choisit le constructeur :
-
-```cpp
-#include <utility> // std::move
-
-struct C {
-    C() {}                   // constructeur par défaut
-    C(const C& other) {}     // constructeur par copie
-    C(C&& other) {}          // constructeur par déplacement
-};
-
-int main() {
-    C u;
-    C v(u);             // u est une variable nommée : copie
-    C w(std::move(u));  // std::move(u) : déplacement
-}
-```
-
-`std::move` ne déplace rien par lui-même, malgré son nom. Il indique simplement au compilateur : « je n'ai plus besoin de cet objet, tu peux lui prendre ses ressources ». Le compilateur choisit alors la version `&&` du constructeur. Après un `std::move(u)`, on ne devrait plus utiliser `u`, sauf pour le détruire ou lui affecter une nouvelle valeur.
-
-On a déjà croisé le déplacement sans le nommer :
-
-- Dans le constructeur de `User` de [observer.cpp](observer.cpp), `name_(std::move(name))` : le paramètre `name` est une copie locale dont on n'a plus besoin, on transfère donc son contenu dans l'attribut au lieu de le copier une seconde fois.
-- Un `std::unique_ptr` ne peut pas être copié (il n'y aurait plus un unique propriétaire), mais il peut être **déplacé** : `auto up2 = std::move(up);` transfère la propriété, et `up` devient vide.
-
-Le déplacement permet donc d'éviter des copies inutiles et améliore les performances, en particulier pour les objets qui gèrent de grosses ressources.
-
-## Parseur
-
-Lorsqu'on doit lire un texte structuré (JSON, HTML, XML, une expression mathématique, du code C ou Python…), on ne parcourt pas les caractères à la main avec des `if` imbriqués : le code deviendrait vite illisible et truffé de cas oubliés. On confie plutôt le texte à un **parseur** (*parser*, analyseur syntaxique), qui le découpe et le structure en suivant un ensemble de règles appelé **grammaire**.
-
-Une grammaire décrit la **forme** que doit avoir un texte valide, de la même manière que la grammaire française décrit comment former une phrase. Chaque règle définit un élément du langage à partir d'éléments plus simples. Traditionnellement, on l'écrit dans la notation BNF (*Backus-Naur Form*) ou sa variante étendue EBNF. À titre d'exemple, voici [la grammaire complète du langage C en BNF](https://cs.wmich.edu/~gupta/teaching/cs4850/sumII06/The%20syntax%20of%20C%20in%20Backus-Naur%20form.htm).
-
-En C++, une bibliothèque populaire est [cpp-peglib](https://github.com/yhirose/cpp-peglib). Elle est dite *header-only* : tout tient dans un seul fichier d'en-tête, `peglib.h`, qu'il suffit de copier à côté de son code et d'inclure. Pas de compilation séparée, pas d'installation. Elle utilise une notation proche de l'EBNF, appelée PEG (*Parsing Expression Grammar*).
-
-### Exemple : une calculatrice
-
-Le programme [parser/parse.cpp](parser/parse.cpp) évalue une expression arithmétique passée en ligne de commande :
-
-```console
-$ make
-$ ./parse "2 * (3 + 4) - 10 / 4"
-11.5
-$ ./parse "2 + * 3"
-Expression invalide : 2 + * 3
-```
-
-On commence par décrire la grammaire, directement sous forme de chaîne de caractères :
-
-```text
-Expr    <- Term (AddOp Term)*
-Term    <- Factor (MulOp Factor)*
-Factor  <- Number / '(' Expr ')' / '-' Factor
-AddOp   <- < [-+] >
-MulOp   <- < [*/] >
-Number  <- < [0-9]+ ('.' [0-9]+)? >
-%whitespace <- [ \t]*
-```
-
-Elle se lit de haut en bas :
-
-- Une **expression** est un terme, suivi de zéro ou plusieurs fois (`*`) un `+` ou un `-` et un autre terme.
-- Un **terme** est un facteur, suivi de zéro ou plusieurs fois un `*` ou un `/` et un autre facteur.
-- Un **facteur** est soit (`/`) un nombre, soit une expression entre parenthèses, soit un `-` suivi d'un facteur (le moins unaire, comme dans `-3`).
-- Un **nombre** est une suite de chiffres (`[0-9]+`), éventuellement suivie (`?`) d'un point et d'une partie décimale.
-- `%whitespace` indique que les espaces et tabulations peuvent apparaître entre les éléments et doivent être ignorés.
-
-Les chevrons `< >` délimitent le texte exact qu'on souhaite récupérer (le *token*), par exemple les chiffres du nombre.
-
-Deux remarques importantes sur cette grammaire :
-
-La priorité des opérateurs
-: Elle découle directement de la structure des règles. Comme un `Term` est construit à partir de `Factor`, les `*` et `/` sont regroupés **avant** que les `+` et `-` ne soient considérés. Ainsi `2 + 3 * 4` est compris comme `2 + (3 * 4)`, sans qu'on ait eu à l'écrire explicitement.
-
-La récursivité
-: `Factor` peut contenir une `Expr` entre parenthèses, qui elle-même contient des `Term` et des `Factor`… C'est ce qui permet d'imbriquer les parenthèses à n'importe quelle profondeur.
-
-Reconnaître la forme du texte ne suffit pas : il faut aussi calculer le résultat. Pour cela, on associe à chaque règle une **action**, sous la forme d'une lambda (semaine 7). Lorsque le parseur a reconnu une règle, il appelle l'action correspondante en lui passant les valeurs déjà calculées pour ses sous-éléments (`vs[0]`, `vs[1]`…) :
-
-```cpp
-p["Number"] = [](const peg::SemanticValues& vs) {
-    return vs.token_to_number<double>();  // "3.5" -> 3.5
-};
-p["Factor"] = [](const peg::SemanticValues& vs) {
-    double v = std::any_cast<double>(vs[0]);
-    return vs.choice() == 2 ? -v : v;     // 3e alternative : '-' Factor
-};
-```
-
-Pour `Expr` et `Term`, une même lambda `fold` parcourt la liste `valeur, opérateur, valeur, opérateur, valeur…` de gauche à droite et accumule le résultat. Le sens de parcours est important : `8 - 3 - 2` doit valoir `(8 - 3) - 2 = 3`, et non `8 - (3 - 2) = 7`.
-
-Les valeurs intermédiaires peuvent être de types différents (un `char` pour un opérateur, un `double` pour un nombre). Elles sont donc stockées dans des `std::any`, un type capable de contenir n'importe quelle valeur, et on les récupère avec `std::any_cast<T>`.
-
-Enfin, `p.parse(expr, val)` lance l'analyse : il renvoie `false` si le texte ne respecte pas la grammaire, et place sinon le résultat final dans `val`.
-
-Ce même principe, une grammaire et des actions, est celui qu'utilisent les compilateurs, les interpréteurs (Python, JavaScript) ou les lecteurs de fichiers JSON, simplement avec des grammaires beaucoup plus longues.
+- une **réalisation** : tout `Document` est `Exportable` ;
+- deux **héritages** : un `Livre` et un `Dvd` *sont des* `Document` ;
+- deux **compositions** : la bibliothèque possède ses documents et ses membres, qui disparaissent avec elle ;
+- une **association** : un membre *connaît* les documents qu'il a empruntés, sans les posséder (au plus cinq, et un document est emprunté par au plus un membre).
