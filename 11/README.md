@@ -1,7 +1,13 @@
 # Semaine 11/16
 
-- [ ] CRTP
+- [x] CRTP
 - [ ] Exceptions
+
+## CRTP
+
+Le CRTP (Curiously Recurring Template Pattern) est un idiome de programmation C++ qui consiste à faire hériter une classe d'un template instancié avec elle-même. Cela permet à la classe de base de connaître le type exact de la classe dérivée au moment de la compilation, ce qui peut être utilisé pour implémenter des fonctionnalités polymorphiques sans utiliser de méthodes virtuelles.
+
+Ce patron de conception est largement utilisé dans les bibliothèques C++ comme Eigen, Boost, et d'autres, pour fournir des fonctionnalités génériques tout en maintenant des performances élevées.
 
 ## Exercice CRTP : les animaux qui parlent (10 min)
 
@@ -62,4 +68,13 @@ Question bonus pour la discussion : `Animal` ne contient aucune méthode `virtua
    ```
 Bonus : la résolution se fait à la compilation (polymorphisme statique). Il n'y a donc ni vtable ni coût d'appel indirect. En revanche, `Animal<Chien>` et `Animal<Chat>` sont deux types totalement distincts, sans base commune. On ne peut donc pas les ranger dans un même conteneur, et c'est le prix à payer par rapport à `virtual`.
 
-J'ai compilé et exécuté la solution complète avec `g++ -std=c++17 -Wall -Wextra` : elle passe sans avertissement. Si vous le souhaitez, je peux en faire une fiche à distribuer aux étudiants ou enchaîner avec un deuxième exercice un peu plus consistant, par exemple un compteur d'instances par classe ou des opérateurs de comparaison générés à partir d'un seul `operator<`.
+## Avantages de l'implémentation de l'exercice
+
+- Pas de surcharge de méthodes virtuelles, donc pas de coût d'appel indirect.
+- Pas de vtable, donc pas de coût mémoire supplémentaire.
+- Résolution des appels à la compilation, ce qui permet d'obtenir des performances élevées.
+
+## Inconvénients de l'implémentation de l'exercice
+
+- Pas de polymorphisme dynamique, donc pas de possibilité de stocker des objets de types différents dans un même conteneur.
+- Complexité de maintenance, car chaque classe dérivée doit implémenter les méthodes nécessaires pour fonctionner avec `Animal`.
